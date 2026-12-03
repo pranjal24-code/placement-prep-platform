@@ -35,6 +35,9 @@ app.get('/api/health', (req, res) => {
     status: 'ok',
     service: 'prepcampus-api',
     db: app.locals.dbState,
+    adminConfigured: Boolean(
+      process.env.SEED_ADMIN_EMAIL?.trim() && process.env.SEED_ADMIN_PASSWORD?.trim()
+    ),
     timestamp: new Date().toISOString(),
   });
 });

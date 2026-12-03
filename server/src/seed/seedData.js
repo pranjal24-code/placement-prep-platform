@@ -343,19 +343,37 @@ const COMPANIES = [
 
 export async function ensureSeededAdmin() {
   const adminEmail = (process.env.SEED_ADMIN_EMAIL || '').toLowerCase().trim();
-  const adminPassword = process.env.SEED_ADMIN_PASSWORD || '';
-  if (!adminEmail || !adminPassword) return null;
+  const adminPassword = (process.env.SEED_ADMIN_PASSWORD || '').trim();
+  if (!adminEmail || !adminPassword) {
+    console.log('[Seed] SEED_ADMIN_EMAIL or SEED_ADMIN_PASSWORD not set; skipping admin sync.');
+    return null;
+  }
 
-  const existing = await User.findOne({ email: adminEmail });
+  if (adminPassword.length < 6) {
+    console.warn('[Seed] SEED_ADMIN_PASSWORD must be at least 6 characters; admin account was not created.');
+    return null;
+  }
+
+  const existing = await User.findOne({ email: adminEmail }).select('+password');
   if (existing) {
+    let changed = false;
     if (existing.role !== 'admin') {
       existing.role = 'admin';
+      changed = true;
+    }
+    const passwordMatches = await existing.comparePassword(adminPassword);
+    if (!passwordMatches) {
+      existing.password = adminPassword;
+      changed = true;
+    }
+    if (changed) {
       await existing.save();
     }
+    console.log(`[Seed] Synced admin account for ${adminEmail}`);
     return existing;
   }
 
-  return User.create({
+  const created = await User.create({
     name: 'Placement Cell Coordinator',
     email: adminEmail,
     password: adminPassword,
@@ -366,6 +384,8 @@ export async function ensureSeededAdmin() {
     cgpa: 9.5,
     bio: 'Campus Placement Coordinator managing company drives and student readiness.',
   });
+  console.log(`[Seed] Created admin account for ${adminEmail}`);
+  return created;
 }
 
 export async function ensureSeeded() {

@@ -8,7 +8,7 @@ process.env.JWT_SECRET = 'test_secret_key';
 
 import app from '../src/app.js';
 import { connectDB, disconnectDB } from '../src/config/db.js';
-import { runSeed } from '../src/seed/seedData.js';
+import { runSeed, ensureSeededAdmin } from '../src/seed/seedData.js';
 
 let studentToken = '';
 let adminToken = '';
@@ -156,5 +156,21 @@ describe('PrepCampus MERN API', () => {
       .set('Authorization', `Bearer ${adminToken}`)
       .send({ name: 'Atlassian', role: 'SDE-1', ctc: '45 LPA', driveDate: '2027-02-01' });
     assert.equal(adminTry.status, 201);
+  });
+
+  it('ensureSeededAdmin creates and syncs admin credentials from env vars', async () => {
+    process.env.SEED_ADMIN_EMAIL = 'custom-admin@college.edu';
+    process.env.SEED_ADMIN_PASSWORD = 'secureAdminPassword1';
+    await ensureSeededAdmin();
+
+    const loginRes = await request(app).post('/api/auth/login').send({
+      email: 'custom-admin@college.edu',
+      password: 'secureAdminPassword1',
+    });
+    assert.equal(loginRes.status, 200);
+    assert.equal(loginRes.body.user.role, 'admin');
+
+    delete process.env.SEED_ADMIN_EMAIL;
+    delete process.env.SEED_ADMIN_PASSWORD;
   });
 });

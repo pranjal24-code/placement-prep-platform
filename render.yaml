@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: prepcampus-mern
+    runtime: node
+    plan: free
+    buildCommand: npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: AUTO_SEED_ON_EMPTY
+        value: "true"
+      - key: ALLOW_MEMORY_DB_FALLBACK
+        value: "true"
+      - key: MONGO_URI
+        sync: false

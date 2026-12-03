@@ -2,6 +2,9 @@ import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
 import morgan from 'morgan';
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
 
 import authRoutes from './routes/authRoutes.js';
 import problemRoutes from './routes/problemRoutes.js';
@@ -9,12 +12,15 @@ import testRoutes from './routes/testRoutes.js';
 import companyRoutes from './routes/companyRoutes.js';
 import experienceRoutes from './routes/experienceRoutes.js';
 
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
 const app = express();
 
 app.use(helmet());
 app.use(
   cors({
-    origin: process.env.CLIENT_ORIGIN || 'http://localhost:5173',
+    origin: process.env.CLIENT_ORIGIN ? process.env.CLIENT_ORIGIN.split(',') : ['http://localhost:5173'],
     credentials: true,
   })
 );
@@ -33,10 +39,26 @@ app.use('/api/tests', testRoutes);
 app.use('/api/companies', companyRoutes);
 app.use('/api/experiences', experienceRoutes);
 
-// 404 handler
-app.use((req, res) => {
+// API 404 handler
+app.use('/api', (req, res) => {
   res.status(404).json({ message: `Route not found: ${req.method} ${req.originalUrl}` });
 });
+
+// Serve React production build when available in production
+const clientDistPath = path.resolve(__dirname, '../../client/dist');
+const shouldServeClient =
+  process.env.NODE_ENV === 'production' || process.env.SERVE_CLIENT === 'true';
+
+if (shouldServeClient && fs.existsSync(path.join(clientDistPath, 'index.html'))) {
+  app.use(express.static(clientDistPath));
+  app.get('*', (req, res) => {
+    res.sendFile(path.join(clientDistPath, 'index.html'));
+  });
+} else {
+  app.use((req, res) => {
+    res.status(404).json({ message: `Route not found: ${req.method} ${req.originalUrl}` });
+  });
+}
 
 // Global error handler
 app.use((err, req, res, next) => {

@@ -341,6 +341,33 @@ const COMPANIES = [
   },
 ];
 
+export async function ensureSeededAdmin() {
+  const adminEmail = (process.env.SEED_ADMIN_EMAIL || '').toLowerCase().trim();
+  const adminPassword = process.env.SEED_ADMIN_PASSWORD || '';
+  if (!adminEmail || !adminPassword) return null;
+
+  const existing = await User.findOne({ email: adminEmail });
+  if (existing) {
+    if (existing.role !== 'admin') {
+      existing.role = 'admin';
+      await existing.save();
+    }
+    return existing;
+  }
+
+  return User.create({
+    name: 'Placement Cell Coordinator',
+    email: adminEmail,
+    password: adminPassword,
+    role: 'admin',
+    college: 'National Institute of Engineering',
+    branch: 'Training & Placement Cell',
+    graduationYear: 2027,
+    cgpa: 9.5,
+    bio: 'Campus Placement Coordinator managing company drives and student readiness.',
+  });
+}
+
 export async function ensureSeeded() {
   const problemCount = await Problem.countDocuments();
   if (problemCount > 0) {

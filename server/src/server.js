@@ -3,7 +3,7 @@ dotenv.config();
 
 import app from './app.js';
 import { connectDB } from './config/db.js';
-import { ensureSeeded } from './seed/seedData.js';
+import { ensureSeeded, ensureSeededAdmin } from './seed/seedData.js';
 
 const PORT = process.env.PORT || 5000;
 
@@ -20,6 +20,7 @@ async function startServer() {
     if (process.env.AUTO_SEED_ON_EMPTY !== 'false') {
       await ensureSeeded();
     }
+    await ensureSeededAdmin();
 
     app.locals.dbState = { status: 'connected', mode: conn.mode, error: null };
     console.log(`[Server] Database ready (${conn.mode})`);

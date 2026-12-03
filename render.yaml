@@ -17,3 +17,7 @@ services:
         value: "true"
       - key: MONGO_URI
         sync: false
+      - key: SEED_ADMIN_EMAIL
+        sync: false
+      - key: SEED_ADMIN_PASSWORD
+        sync: false

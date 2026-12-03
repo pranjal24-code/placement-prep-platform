@@ -67,7 +67,7 @@ placement-prep-platform/
 ## Demo Credentials
 
 - **Student**: `student@prepcampus.edu` / `password123`
-- **Placement Coordinator (Admin)**: `admin@prepcampus.edu` / `password123`
+- **Coordinator (Admin)**: Restricted — set `SEED_ADMIN_EMAIL` and `SEED_ADMIN_PASSWORD` environment variables before seeding in production.
 
 ## Running Tests & Production Build
 

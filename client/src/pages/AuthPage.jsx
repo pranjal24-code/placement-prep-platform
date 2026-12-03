@@ -195,26 +195,17 @@ export default function AuthPage() {
               }}
             >
               <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginBottom: 8 }}>
-                Quick Demo Access (seeded accounts):
+                Quick Demo Access (student account):
               </div>
               <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
                 <button
                   type="button"
                   className="btn btn-secondary btn-sm"
-                  style={{ flex: 1 }}
+                  style={{ width: '100%' }}
                   disabled={submitting}
                   onClick={() => loginDemo('student@prepcampus.edu')}
                 >
-                  Demo Student
-                </button>
-                <button
-                  type="button"
-                  className="btn btn-secondary btn-sm"
-                  style={{ flex: 1 }}
-                  disabled={submitting}
-                  onClick={() => loginDemo('admin@prepcampus.edu')}
-                >
-                  Demo Coordinator
+                  Try Demo Student
                 </button>
               </div>
             </div>

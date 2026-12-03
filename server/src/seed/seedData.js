@@ -429,17 +429,29 @@ export async function runSeed({ reset = true } = {}) {
     ],
   });
 
-  const admin = await User.create({
-    name: 'Dr. Meera Nair (Placement Cell)',
-    email: 'admin@prepcampus.edu',
-    password: 'password123',
-    role: 'admin',
-    college: 'National Institute of Engineering',
-    branch: 'Training & Placement Cell',
-    graduationYear: 2027,
-    cgpa: 9.5,
-    bio: 'Campus Placement Coordinator managing company drives and student readiness.',
-  });
+  const adminEmail =
+    process.env.SEED_ADMIN_EMAIL ||
+    (process.env.NODE_ENV !== 'production' ? 'admin@prepcampus.edu' : '');
+  const adminPassword =
+    process.env.SEED_ADMIN_PASSWORD ||
+    (process.env.NODE_ENV !== 'production' ? 'password123' : '');
+
+  const admin =
+    adminEmail && adminPassword
+      ? await User.create({
+          name: 'Dr. Meera Nair (Placement Cell)',
+          email: adminEmail,
+          password: adminPassword,
+          role: 'admin',
+          college: 'National Institute of Engineering',
+          branch: 'Training & Placement Cell',
+          graduationYear: 2027,
+          cgpa: 9.5,
+          bio: 'Campus Placement Coordinator managing company drives and student readiness.',
+        })
+      : null;
+
+  const secondaryActorId = admin?._id || student._id;
 
   await InterviewExperience.insertMany([
     {
@@ -459,17 +471,19 @@ export async function runSeed({ reset = true } = {}) {
       ],
       preparationTips:
         'Keep your solutions clean and dry-run edge cases like empty trees or duplicate keys before the interviewer points them out.',
-      upvotes: [student._id, admin._id],
-      comments: [
-        {
-          user: admin._id,
-          authorName: 'Dr. Meera Nair (Placement Cell)',
-          text: 'Great breakdown! Preparing Leadership Principles early makes a huge difference.',
-        },
-      ],
+      upvotes: admin ? [student._id, admin._id] : [student._id],
+      comments: admin
+        ? [
+            {
+              user: admin._id,
+              authorName: 'Dr. Meera Nair (Placement Cell)',
+              text: 'Great breakdown! Preparing Leadership Principles early makes a huge difference.',
+            },
+          ]
+        : [],
     },
     {
-      author: admin._id,
+      author: secondaryActorId,
       authorName: 'Karan Mehta (Batch 2026)',
       companyName: 'TCS Digital',
       role: 'Systems Engineer (Digital)',
@@ -505,7 +519,7 @@ export async function runSeed({ reset = true } = {}) {
       ],
       preparationTips:
         'Practice optimizing 2D DP down to 1D arrays and study basic database indexing + caching concepts.',
-      upvotes: [admin._id],
+      upvotes: [secondaryActorId],
       comments: [],
     },
   ]);

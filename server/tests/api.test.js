@@ -13,7 +13,6 @@ import { runSeed } from '../src/seed/seedData.js';
 let studentToken = '';
 let adminToken = '';
 let firstProblemId = '';
-let firstTestId = '';
 let firstCompanyId = '';
 
 describe('PrepCampus MERN API', () => {
@@ -95,33 +94,6 @@ describe('PrepCampus MERN API', () => {
     assert.equal(updateRes.status, 200);
     assert.equal(updateRes.body.status, 'Solved');
     assert.equal(updateRes.body.bookmarked, true);
-  });
-
-  it('GET /api/tests/:id hides answers and POST /api/tests/:id/submit grades accurately', async () => {
-    const listRes = await request(app)
-      .get('/api/tests')
-      .set('Authorization', `Bearer ${studentToken}`);
-    assert.equal(listRes.status, 200);
-    firstTestId = listRes.body.tests[0]._id;
-
-    const detailRes = await request(app)
-      .get(`/api/tests/${firstTestId}`)
-      .set('Authorization', `Bearer ${studentToken}`);
-    assert.equal(detailRes.status, 200);
-    assert.equal(detailRes.body.test.questions[0].correctIndex, undefined);
-
-    const submitRes = await request(app)
-      .post(`/api/tests/${firstTestId}/submit`)
-      .set('Authorization', `Bearer ${studentToken}`)
-      .send({
-        answers: [1, 1, 2, 1, 1],
-        timeTakenSeconds: 240,
-      });
-
-    assert.equal(submitRes.status, 201);
-    assert.equal(submitRes.body.score, 5);
-    assert.equal(submitRes.body.accuracy, 100);
-    assert.equal(submitRes.body.review.length, 5);
   });
 
   it('GET /api/companies computes eligibility and tracks drive applications', async () => {

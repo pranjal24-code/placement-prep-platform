@@ -1,7 +1,6 @@
 import express from 'express';
 import User from '../models/User.js';
 import Problem from '../models/Problem.js';
-import TestAttempt from '../models/TestAttempt.js';
 import Company from '../models/Company.js';
 import InterviewExperience from '../models/InterviewExperience.js';
 import { protect, requireAdmin, signToken } from '../middleware/auth.js';
@@ -130,14 +129,9 @@ router.put('/hr-prep', protect, async (req, res, next) => {
 // GET /api/auth/dashboard
 router.get('/dashboard', protect, async (req, res, next) => {
   try {
-    const [totalProblems, problems, attempts, companies, experiencesCount] = await Promise.all([
+    const [totalProblems, problems, companies, experiencesCount] = await Promise.all([
       Problem.countDocuments(),
       Problem.find({}, 'topic difficulty').lean(),
-      TestAttempt.find({ user: req.user._id })
-        .populate('mockTest', 'title category')
-        .sort({ createdAt: -1 })
-        .limit(8)
-        .lean(),
       Company.find({ status: { $ne: 'Closed' } }).sort({ driveDate: 1 }).limit(5).lean(),
       InterviewExperience.countDocuments(),
     ]);
@@ -165,18 +159,12 @@ router.get('/dashboard', protect, async (req, res, next) => {
       }
     }
 
-    const avgTestAccuracy =
-      attempts.length > 0
-        ? Math.round(attempts.reduce((sum, a) => sum + a.accuracy, 0) / attempts.length)
-        : 0;
-
     const hrPracticedCount = req.user.hrResponses.filter((r) => r.practiced).length;
     const dsaRatio = totalProblems > 0 ? solvedCount / totalProblems : 0;
     const hrRatio = Math.min(hrPracticedCount / 6, 1);
-    const testRatio = avgTestAccuracy / 100;
 
     // Weighted Placement Readiness Score (out of 100)
-    const readinessScore = Math.round(dsaRatio * 50 + testRatio * 35 + hrRatio * 15);
+    const readinessScore = Math.round(dsaRatio * 75 + hrRatio * 25);
 
     res.json({
       readinessScore,
@@ -187,11 +175,7 @@ router.get('/dashboard', protect, async (req, res, next) => {
         attempted: attemptedCount,
         topicBreakdown,
       },
-      testStats: {
-        attemptsCount: attempts.length,
-        avgAccuracy: avgTestAccuracy,
-        recentAttempts: attempts,
-      },
+      trackedDrivesCount: req.user.driveApplications?.length || 0,
       hrStats: {
         practiced: hrPracticedCount,
         target: 6,
@@ -207,23 +191,19 @@ router.get('/dashboard', protect, async (req, res, next) => {
 // GET /api/auth/admin/overview
 router.get('/admin/overview', protect, requireAdmin, async (req, res, next) => {
   try {
-    const [studentsCount, problemsCount, testsCount, companiesCount, experiencesCount, attemptsCount] =
+    const [studentsCount, problemsCount, companiesCount, experiencesCount] =
       await Promise.all([
         User.countDocuments({ role: 'student' }),
         Problem.countDocuments(),
-        (await import('../models/MockTest.js')).default.countDocuments(),
         Company.countDocuments(),
         InterviewExperience.countDocuments(),
-        TestAttempt.countDocuments(),
       ]);
 
     res.json({
       studentsCount,
       problemsCount,
-      testsCount,
       companiesCount,
       experiencesCount,
-      attemptsCount,
     });
   } catch (err) {
     next(err);

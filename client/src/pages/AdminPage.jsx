@@ -90,8 +90,8 @@ export default function AdminPage() {
             <span className="stat-value">{stats.problemsCount}</span>
           </div>
           <div className="card stat-card">
-            <span className="stat-label">Mock Test Attempts</span>
-            <span className="stat-value">{stats.attemptsCount}</span>
+            <span className="stat-label">Interview Experiences</span>
+            <span className="stat-value">{stats.experiencesCount}</span>
           </div>
         </div>
       )}

@@ -3,7 +3,6 @@ import { NavLink, Outlet } from 'react-router-dom';
 import {
   LayoutDashboard,
   Code2,
-  ClipboardCheck,
   Building2,
   MessageSquareText,
   BookOpenCheck,
@@ -23,7 +22,6 @@ export default function Layout() {
   const navItems = [
     { to: '/', label: 'Dashboard', icon: LayoutDashboard, end: true },
     { to: '/dsa', label: 'DSA Practice Sheet', icon: Code2 },
-    { to: '/tests', label: 'Mock Tests & Quizzes', icon: ClipboardCheck },
     { to: '/drives', label: 'Campus Drives & Companies', icon: Building2 },
     { to: '/experiences', label: 'Interview Experiences', icon: MessageSquareText },
     { to: '/hr-prep', label: 'HR & Roadmap Prep', icon: BookOpenCheck },

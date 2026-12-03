@@ -4,7 +4,6 @@ import Layout from './components/Layout';
 import AuthPage from './pages/AuthPage';
 import DashboardPage from './pages/DashboardPage';
 import DsaSheetPage from './pages/DsaSheetPage';
-import MockTestsPage from './pages/MockTestsPage';
 import CompanyDrivesPage from './pages/CompanyDrivesPage';
 import ExperiencesPage from './pages/ExperiencesPage';
 import HrPrepPage from './pages/HrPrepPage';
@@ -35,7 +34,6 @@ function AppRoutes() {
       <Route element={<Layout />}>
         <Route path="/" element={<DashboardPage />} />
         <Route path="/dsa" element={<DsaSheetPage />} />
-        <Route path="/tests" element={<MockTestsPage />} />
         <Route path="/drives" element={<CompanyDrivesPage />} />
         <Route path="/experiences" element={<ExperiencesPage />} />
         <Route path="/hr-prep" element={<HrPrepPage />} />

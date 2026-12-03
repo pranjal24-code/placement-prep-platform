@@ -72,16 +72,16 @@ export default function AuthPage() {
             Turn preparation into campus offers.
           </h1>
           <p style={{ color: '#cbd5e1', fontSize: '1rem', marginBottom: 28 }}>
-            Track your DSA sheet, take timed aptitude & core CS mock tests, monitor company drive
-            eligibility, and learn from seniors’ interview experiences—all in one place.
+            Track your DSA sheet, monitor company drive eligibility, prepare behavioral HR stories,
+            and learn from seniors’ interview experiences—all in one place.
           </p>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: 12, fontSize: '0.93rem' }}>
             {[
               'Curated DSA Sheet with company tags & personal approach notes',
-              'Timed Quant, Logical, Core CS & MERN Mock Tests with explanations',
               'Live Campus Drive tracker with automatic CGPA & branch eligibility check',
-              'Peer Interview Experience Hub & STAR-method HR Prep workspace',
+              'Peer Interview Experience Hub with Q&A comments and upvotes',
+              'STAR-method HR & Behavioral Prep workspace with saved drafts',
             ].map((item) => (
               <div key={item} style={{ display: 'flex', alignItems: 'center', gap: 10, color: '#e2e8f0' }}>
                 <CheckCircle2 size={18} color="#34d399" />

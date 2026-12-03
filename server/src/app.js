@@ -8,7 +8,6 @@ import { fileURLToPath } from 'url';
 
 import authRoutes from './routes/authRoutes.js';
 import problemRoutes from './routes/problemRoutes.js';
-import testRoutes from './routes/testRoutes.js';
 import companyRoutes from './routes/companyRoutes.js';
 import experienceRoutes from './routes/experienceRoutes.js';
 
@@ -52,7 +51,6 @@ app.use('/api', (req, res, next) => {
 
 app.use('/api/auth', authRoutes);
 app.use('/api/problems', problemRoutes);
-app.use('/api/tests', testRoutes);
 app.use('/api/companies', companyRoutes);
 app.use('/api/experiences', experienceRoutes);
 

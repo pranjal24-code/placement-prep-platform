@@ -2,10 +2,8 @@ import dotenv from 'dotenv';
 import { fileURLToPath } from 'url';
 import User from '../models/User.js';
 import Problem from '../models/Problem.js';
-import MockTest from '../models/MockTest.js';
 import Company from '../models/Company.js';
 import InterviewExperience from '../models/InterviewExperience.js';
-import TestAttempt from '../models/TestAttempt.js';
 import { connectDB, disconnectDB } from '../config/db.js';
 
 dotenv.config();
@@ -233,222 +231,6 @@ const PROBLEMS = [
   },
 ];
 
-const MOCK_TESTS = [
-  {
-    title: 'Campus Aptitude Sprint: Quant & Speed Math',
-    category: 'Quantitative Aptitude',
-    difficulty: 'Medium',
-    durationMinutes: 15,
-    description:
-      'High-frequency quantitative questions covering percentages, time & work, permutations, and profit/loss asked in TCS NQT, Infosys, and Accenture.',
-    questions: [
-      {
-        prompt:
-          'A train 180 meters long crosses a pole in 9 seconds. What is its speed in km/hr?',
-        options: ['64 km/hr', '72 km/hr', '80 km/hr', '90 km/hr'],
-        correctIndex: 1,
-        explanation: 'Speed = 180 / 9 = 20 m/s. Converting to km/hr: 20 * (18 / 5) = 72 km/hr.',
-        topicTag: 'Time & Distance',
-      },
-      {
-        prompt:
-          'A can finish a task in 12 days and B can finish it in 18 days. Working together, how many days will they take?',
-        options: ['6.5 days', '7.2 days', '8 days', '7.5 days'],
-        correctIndex: 1,
-        explanation: 'Combined rate = 1/12 + 1/18 = 5/36 per day. Time = 36/5 = 7.2 days.',
-        topicTag: 'Time & Work',
-      },
-      {
-        prompt:
-          'If the price of a laptop increases by 20% and then decreases by 20%, what is the net percentage change?',
-        options: ['0% change', '4% increase', '4% decrease', '2% decrease'],
-        correctIndex: 2,
-        explanation: 'Successive percentage change = 20 - 20 - (20*20)/100 = -4%, i.e., 4% decrease.',
-        topicTag: 'Percentages',
-      },
-      {
-        prompt:
-          'In how many different ways can the letters of the word "LEADER" be arranged?',
-        options: ['720', '360', '180', '120'],
-        correctIndex: 1,
-        explanation: 'LEADER has 6 letters with E repeated twice: 6! / 2! = 720 / 2 = 360.',
-        topicTag: 'Permutations',
-      },
-      {
-        prompt:
-          'A sum of ₹5,000 earns ₹1,050 as compound interest in 2 years at an annual rate R%. Find R.',
-        options: ['8%', '10%', '12%', '15%'],
-        correctIndex: 1,
-        explanation: 'Amount = 6050. 6050 / 5000 = 1.21 = (1.1)^2, so R = 10%.',
-        topicTag: 'Compound Interest',
-      },
-    ],
-  },
-  {
-    title: 'Core CS Fundamentals: OS, DBMS & Networks',
-    category: 'Core CS (OS/DBMS/CN)',
-    difficulty: 'Medium',
-    durationMinutes: 15,
-    description:
-      'Essential technical MCQ assessment covering deadlocks, normalization, indexing, TCP/UDP, and OOP concepts.',
-    questions: [
-      {
-        prompt: 'Which of the following is NOT one of the four Coffman conditions for deadlock?',
-        options: ['Mutual Exclusion', 'Hold and Wait', 'Preemption Allowed', 'Circular Wait'],
-        correctIndex: 2,
-        explanation: 'Deadlock requires "No Preemption" (not Preemption Allowed), along with Mutual Exclusion, Hold & Wait, and Circular Wait.',
-        topicTag: 'Operating Systems',
-      },
-      {
-        prompt: 'A relation is in BCNF if and only if for every non-trivial functional dependency X -> Y:',
-        options: [
-          'Y is a prime attribute',
-          'X is a superkey',
-          'X is a candidate key only',
-          'There are no partial dependencies',
-        ],
-        correctIndex: 1,
-        explanation: 'BCNF requires the determinant X of every non-trivial FD X -> Y to be a superkey.',
-        topicTag: 'DBMS',
-      },
-      {
-        prompt: 'Which data structure is most commonly used by relational databases for B+ Tree indexing?',
-        options: ['Binary Search Tree', 'Balanced Multi-way Search Tree', 'Trie', 'Adjacency Matrix'],
-        correctIndex: 1,
-        explanation: 'B+ Trees are balanced multi-way search trees optimized for disk block reads and range queries.',
-        topicTag: 'DBMS',
-      },
-      {
-        prompt: 'Which HTTP status code indicates that a request succeeded and a new resource was created?',
-        options: ['200 OK', '201 Created', '204 No Content', '304 Not Modified'],
-        correctIndex: 1,
-        explanation: '201 Created indicates successful creation of a new resource, typical for POST endpoints.',
-        topicTag: 'Computer Networks',
-      },
-      {
-        prompt: 'Which scheduling algorithm can cause starvation for long processes?',
-        options: [
-          'Round Robin',
-          'First Come First Served (FCFS)',
-          'Shortest Job First (SJF)',
-          'FIFO Queue',
-        ],
-        correctIndex: 2,
-        explanation: 'In SJF, continuous arrival of shorter jobs can indefinitely delay longer jobs (starvation).',
-        topicTag: 'Operating Systems',
-      },
-    ],
-  },
-  {
-    title: 'Full-Stack MERN & JavaScript Readiness',
-    category: 'Full-Stack & MERN',
-    difficulty: 'Hard',
-    durationMinutes: 20,
-    description:
-      'Evaluate your MongoDB, Express, React, and Node.js knowledge before product-company technical interviews.',
-    questions: [
-      {
-        prompt: 'In Node.js, which phase of the Event Loop executes callbacks registered by setImmediate()?',
-        options: ['Timers phase', 'Poll phase', 'Check phase', 'Close callbacks phase'],
-        correctIndex: 2,
-        explanation: 'setImmediate() callbacks run in the Check phase immediately after the Poll phase completes.',
-        topicTag: 'Node.js',
-      },
-      {
-        prompt: 'What is the main benefit of calling .lean() on a Mongoose query?',
-        options: [
-          'Encrypts query results automatically',
-          'Returns plain JavaScript objects instead of hydrated Mongoose Documents',
-          'Bypasses MongoDB indexes for faster writes',
-          'Creates an automatic schema migration',
-        ],
-        correctIndex: 1,
-        explanation: '.lean() skips Mongoose document hydration (getters, save methods, change tracking), cutting memory and CPU overhead.',
-        topicTag: 'MongoDB / Mongoose',
-      },
-      {
-        prompt: 'In React, why should list items use a stable unique ID as the key prop instead of array index?',
-        options: [
-          'Array indexes cause syntax errors in JSX',
-          'Stable keys let React reconcile reordered, inserted, or deleted items without corrupting component state',
-          'Keys are sent directly to the Express backend',
-          'Indexes disable React.memo completely',
-        ],
-        correctIndex: 1,
-        explanation: 'When items reorder or get inserted at the front, index keys mismatch component state with the wrong elements.',
-        topicTag: 'React',
-      },
-      {
-        prompt: 'Which Express middleware signature identifies an error-handling middleware?',
-        options: [
-          '(req, res) => {}',
-          '(req, res, next) => {}',
-          '(err, req, res, next) => {}',
-          '(ctx, next) => {}',
-        ],
-        correctIndex: 2,
-        explanation: 'Express recognizes error-handling middleware specifically by having 4 parameters: (err, req, res, next).',
-        topicTag: 'Express.js',
-      },
-      {
-        prompt: 'Where should JWT tokens NOT be stored if you want to avoid exposure to XSS scripts?',
-        options: [
-          'HttpOnly Secure Cookies',
-          'localStorage',
-          'In-memory closure variables',
-          'Server-side session store',
-        ],
-        correctIndex: 1,
-        explanation: 'localStorage is accessible to any JavaScript running on the origin, making it vulnerable to XSS attacks.',
-        topicTag: 'Web Security',
-      },
-    ],
-  },
-  {
-    title: 'Logical Reasoning & Pattern Analysis',
-    category: 'Logical Reasoning',
-    difficulty: 'Easy',
-    durationMinutes: 10,
-    description:
-      'Quick logical reasoning drill with series, syllogisms, blood relations, and coding-decoding.',
-    questions: [
-      {
-        prompt: 'Find the missing number in the series: 3, 7, 15, 31, 63, ?',
-        options: ['95', '125', '127', '129'],
-        correctIndex: 2,
-        explanation: 'Each term follows (2 * prev + 1): 63 * 2 + 1 = 127.',
-        topicTag: 'Number Series',
-      },
-      {
-        prompt: 'Statements: All laptops are devices. Some devices are tablets. Conclusion I: Some laptops are tablets. Conclusion II: All devices are laptops.',
-        options: [
-          'Only I follows',
-          'Only II follows',
-          'Both follow',
-          'Neither I nor II follows',
-        ],
-        correctIndex: 3,
-        explanation: 'No direct definite link exists between laptops and tablets, and "All A are B" does not imply "All B are A".',
-        topicTag: 'Syllogisms',
-      },
-      {
-        prompt: 'Pointing to a photograph, Maya says, "He is the son of the only daughter of my grandfather." How is the person related to Maya?',
-        options: ['Brother or Self', 'Uncle', 'Cousin', 'Nephew'],
-        correctIndex: 0,
-        explanation: 'Only daughter of Maya’s grandfather is Maya’s mother (assuming one daughter). Her son is Maya’s brother.',
-        topicTag: 'Blood Relations',
-      },
-      {
-        prompt: 'If CODE is written as DPEF, how is MERN written in that code?',
-        options: ['NFSO', 'NFSP', 'MFSO', 'NESO'],
-        correctIndex: 0,
-        explanation: 'Each letter shifts +1 forward in the alphabet: M->N, E->F, R->S, N->O.',
-        topicTag: 'Coding-Decoding',
-      },
-    ],
-  },
-];
-
 const COMPANIES = [
   {
     name: 'Amazon',
@@ -572,15 +354,12 @@ export async function runSeed({ reset = true } = {}) {
     await Promise.all([
       User.deleteMany({}),
       Problem.deleteMany({}),
-      MockTest.deleteMany({}),
       Company.deleteMany({}),
       InterviewExperience.deleteMany({}),
-      TestAttempt.deleteMany({}),
     ]);
   }
 
   const createdProblems = await Problem.insertMany(PROBLEMS);
-  const createdTests = await MockTest.insertMany(MOCK_TESTS);
   const createdCompanies = await Company.insertMany(COMPANIES);
 
   const student = await User.create({
@@ -659,29 +438,8 @@ export async function runSeed({ reset = true } = {}) {
     branch: 'Training & Placement Cell',
     graduationYear: 2027,
     cgpa: 9.5,
-    bio: 'Campus Placement Coordinator managing company drives, tests, and student readiness.',
+    bio: 'Campus Placement Coordinator managing company drives and student readiness.',
   });
-
-  await TestAttempt.create([
-    {
-      user: student._id,
-      mockTest: createdTests[0]._id,
-      answers: [1, 1, 2, 1, 0],
-      score: 4,
-      totalQuestions: 5,
-      accuracy: 80,
-      timeTakenSeconds: 410,
-    },
-    {
-      user: student._id,
-      mockTest: createdTests[1]._id,
-      answers: [2, 1, 1, 1, 2],
-      score: 5,
-      totalQuestions: 5,
-      accuracy: 100,
-      timeTakenSeconds: 365,
-    },
-  ]);
 
   await InterviewExperience.insertMany([
     {
@@ -752,7 +510,7 @@ export async function runSeed({ reset = true } = {}) {
     },
   ]);
 
-  console.log('[Seed] Database seeded with demo users, 20 DSA problems, 4 mock tests, 5 drives, and 3 interview experiences.');
+  console.log('[Seed] Database seeded with demo users, 20 DSA problems, 5 drives, and 3 interview experiences.');
   return { seeded: true };
 }
 

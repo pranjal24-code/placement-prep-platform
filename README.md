@@ -11,9 +11,8 @@ A full-stack **MERN** (MongoDB, Express.js, React, Node.js) web application buil
 ## Key Features
 
 - **JWT Authentication & Role-Based Access**: Student and Placement Cell Coordinator (`admin`) roles with hashed passwords (`bcryptjs`) and protected API routes.
-- **Placement Readiness Dashboard**: Weighted readiness score combining DSA completion, mock test accuracy, and HR prep progress, plus topic-wise mastery bars and upcoming campus drives.
+- **Placement Readiness Dashboard**: Weighted readiness score combining DSA completion and HR prep progress, plus topic-wise mastery bars and upcoming campus drives.
 - **DSA Practice Sheet**: 20+ curated placement coding problems tagged by topic, difficulty, and hiring companies, with status tracking (`Todo`, `Attempted`, `Solved`), bookmarks, hints, optimal approaches, and persistent personal notes.
-- **Timed Aptitude & Core CS Mock Tests**: Interactive exam interface with countdown timer, question navigator, server-side grading, detailed solution explanations, and persistent attempt history.
 - **Campus Drives & Eligibility Portal**: Automatic eligibility evaluation against student CGPA and branch, hiring round breakdowns, preparation tips, and application stage tracking (`Interested` → `Selected`).
 - **Interview Experiences Hub**: Peer-shared campus interview reviews with verdict filters, upvotes, and Q&A comments.
 - **HR & STAR Prep Workspace**: Structured behavioral prompts where students draft and save answers.
@@ -28,14 +27,14 @@ placement-prep-platform/
 │   │   ├── api/             # Axios client with JWT interceptor
 │   │   ├── components/      # Layout & navigation shell
 │   │   ├── context/         # AuthContext
-│   │   ├── pages/           # Dashboard, DSA, MockTests, Drives, Experiences, HR, Profile, Admin
+│   │   ├── pages/           # Dashboard, DSA, Drives, Experiences, HR, Profile, Admin
 │   │   └── styles/          # Global responsive CSS design system
 │   └── vite.config.js       # /api proxy to Express server
 ├── server/                  # Node.js + Express + Mongoose backend
 │   ├── src/
 │   │   ├── config/          # MongoDB connection (with optional in-memory dev fallback)
 │   │   ├── middleware/      # JWT auth & admin guard
-│   │   ├── models/          # User, Problem, MockTest, TestAttempt, Company, InterviewExperience
+│   │   ├── models/          # User, Problem, Company, InterviewExperience
 │   │   ├── routes/          # REST API endpoints
 │   │   ├── seed/            # Database seed script
 │   │   ├── app.js

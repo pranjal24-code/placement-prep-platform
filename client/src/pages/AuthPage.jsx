@@ -5,9 +5,10 @@ import { useAuth } from '../context/AuthContext';
 export default function AuthPage() {
   const { login, register } = useAuth();
   const [mode, setMode] = useState('login');
+  const [rememberEmail, setRememberEmail] = useState(() => Boolean(localStorage.getItem('prepcampus_saved_email')));
   const [form, setForm] = useState({
     name: '',
-    email: '',
+    email: localStorage.getItem('prepcampus_saved_email') || '',
     password: '',
     college: 'National Institute of Engineering',
     branch: 'CSE',
@@ -22,6 +23,12 @@ export default function AuthPage() {
     setError('');
     setSubmitting(true);
     try {
+      if (rememberEmail && form.email) {
+        localStorage.setItem('prepcampus_saved_email', form.email.trim());
+      } else {
+        localStorage.removeItem('prepcampus_saved_email');
+      }
+
       if (mode === 'login') {
         await login(form.email, form.password);
       } else {
@@ -157,10 +164,15 @@ export default function AuthPage() {
             )}
 
             <div className="field">
-              <label className="field-label">College Email</label>
+              <label className="field-label" htmlFor="auth-email">
+                College Email
+              </label>
               <input
+                id="auth-email"
+                name="email"
                 className="input"
                 type="email"
+                autoComplete="email"
                 required
                 placeholder="student@prepcampus.edu"
                 value={form.email}
@@ -169,10 +181,15 @@ export default function AuthPage() {
             </div>
 
             <div className="field">
-              <label className="field-label">Password</label>
+              <label className="field-label" htmlFor="auth-password">
+                Password
+              </label>
               <input
+                id="auth-password"
+                name="password"
                 className="input"
                 type="password"
+                autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
                 required
                 minLength={6}
                 placeholder="Minimum 6 characters"
@@ -180,6 +197,26 @@ export default function AuthPage() {
                 onChange={(e) => setForm({ ...form, password: e.target.value })}
               />
             </div>
+
+            {mode === 'login' && (
+              <label
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 8,
+                  fontSize: '0.84rem',
+                  color: 'var(--text-secondary)',
+                  cursor: 'pointer',
+                }}
+              >
+                <input
+                  type="checkbox"
+                  checked={rememberEmail}
+                  onChange={(e) => setRememberEmail(e.target.checked)}
+                />
+                Remember my email on this device
+              </label>
+            )}
 
             <button className="btn btn-primary" type="submit" disabled={submitting} style={{ marginTop: 4 }}>
               {submitting ? 'Please wait...' : mode === 'login' ? 'Sign In' : 'Create Account'}

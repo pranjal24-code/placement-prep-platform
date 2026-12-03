@@ -2,6 +2,12 @@
 
 A full-stack **MERN** (MongoDB, Express.js, React, Node.js) web application built to help college students systematically prepare for campus placements and help Placement Cell coordinators manage recruitment drives.
 
+## Live Deployment (Render)
+
+- **App URL:** https://prepcampus-mern.onrender.com
+- **API Health Check:** https://prepcampus-mern.onrender.com/api/health
+- **1-Click Render Blueprint:** [render.yaml](./render.yaml)
+
 ## Key Features
 
 - **JWT Authentication & Role-Based Access**: Student and Placement Cell Coordinator (`admin`) roles with hashed passwords (`bcryptjs`) and protected API routes.

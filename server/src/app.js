@@ -29,8 +29,25 @@ if (process.env.NODE_ENV !== 'test') {
   app.use(morgan('dev'));
 }
 
+app.locals.dbState = { status: 'ready', mode: 'unknown', error: null };
+
 app.get('/api/health', (req, res) => {
-  res.json({ status: 'ok', service: 'prepcampus-api', timestamp: new Date().toISOString() });
+  res.json({
+    status: 'ok',
+    service: 'prepcampus-api',
+    db: app.locals.dbState,
+    timestamp: new Date().toISOString(),
+  });
+});
+
+app.use('/api', (req, res, next) => {
+  if (req.path === '/health') return next();
+  if (app.locals.dbState.status === 'error') {
+    return res.status(503).json({
+      message: `Database unavailable: ${app.locals.dbState.error}`,
+    });
+  }
+  return next();
 });
 
 app.use('/api/auth', authRoutes);

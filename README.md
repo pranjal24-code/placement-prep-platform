@@ -11,7 +11,7 @@ A full-stack **MERN** (MongoDB, Express.js, React, Node.js) web application buil
 ## Key Features
 
 - **JWT Authentication & Role-Based Access**: Student and Placement Cell Coordinator (`admin`) roles with hashed passwords (`bcryptjs`) and protected API routes.
-- **Placement Readiness Dashboard**: Weighted readiness score combining DSA completion and HR prep progress, plus topic-wise mastery bars and upcoming campus drives.
+- **Placement Readiness Dashboard**: DSA progress, HR readiness, topic-wise mastery bars, and upcoming campus drives.
 - **DSA Practice Sheet**: 20+ curated placement coding problems tagged by topic, difficulty, and hiring companies, with status tracking (`Todo`, `Attempted`, `Solved`), bookmarks, hints, optimal approaches, and persistent personal notes.
 - **Campus Drives & Eligibility Portal**: Automatic eligibility evaluation against student CGPA and branch, hiring round breakdowns, preparation tips, and application stage tracking (`Interested` → `Selected`).
 - **Interview Experiences Hub**: Peer-shared campus interview reviews with verdict filters, upvotes, and Q&A comments.

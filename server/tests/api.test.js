@@ -63,13 +63,13 @@ describe('PrepCampus MERN API', () => {
     assert.equal(adminRes.body.user.role, 'admin');
   });
 
-  it('GET /api/auth/dashboard computes readiness metrics', async () => {
+  it('GET /api/auth/dashboard computes dashboard metrics', async () => {
     const res = await request(app)
       .get('/api/auth/dashboard')
       .set('Authorization', `Bearer ${studentToken}`);
 
     assert.equal(res.status, 200);
-    assert.equal(typeof res.body.readinessScore, 'number');
+    assert.equal(res.body.readinessScore, undefined);
     assert.equal(res.body.dsaStats.total, 20);
     assert.equal(res.body.dsaStats.solved, 4);
   });

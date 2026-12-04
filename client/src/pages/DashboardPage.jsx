@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  Target,
   Code2,
   Building2,
   ArrowRight,
@@ -51,18 +50,7 @@ export default function DashboardPage() {
         </div>
       </div>
 
-      <div className="grid-4" style={{ marginBottom: 20 }}>
-        <div className="card stat-card">
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <span className="stat-label">Readiness Score</span>
-            <Target size={18} color="var(--primary)" />
-          </div>
-          <div className="stat-value">{data?.readinessScore ?? 0}%</div>
-          <div className="progress-track">
-            <div className="progress-fill" style={{ width: `${data?.readinessScore ?? 0}%` }} />
-          </div>
-        </div>
-
+      <div className="grid-3" style={{ marginBottom: 20 }}>
         <div className="card stat-card">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <span className="stat-label">DSA Solved</span>

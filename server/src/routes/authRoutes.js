@@ -160,14 +160,7 @@ router.get('/dashboard', protect, async (req, res, next) => {
     }
 
     const hrPracticedCount = req.user.hrResponses.filter((r) => r.practiced).length;
-    const dsaRatio = totalProblems > 0 ? solvedCount / totalProblems : 0;
-    const hrRatio = Math.min(hrPracticedCount / 6, 1);
-
-    // Weighted Placement Readiness Score (out of 100)
-    const readinessScore = Math.round(dsaRatio * 75 + hrRatio * 25);
-
     res.json({
-      readinessScore,
       streakDays: req.user.streakDays || 1,
       dsaStats: {
         total: totalProblems,
